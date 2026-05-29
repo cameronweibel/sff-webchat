@@ -1,0 +1,151 @@
+/* ==========================================================================
+   SFF · AI Flight Agent — wrapper styling for the embedded Cognigy Webchat v3
+   The webchat window itself (header, bubbles, flight cards, input) is rendered
+   by Cognigy + the Lufthansa flight-itinerary plugin. This stylesheet only
+   frames that window and nudges a few details toward the Figma design.
+   ========================================================================== */
+
+:root {
+	--sff-primary: #2455e6;
+	--sff-ink: #1a1a1a;
+	--sff-user-bubble: #1a1a1a;
+	--sff-page-1: #0a1f44;
+	--sff-page-2: #14306b;
+	--sff-stage-text: rgba(255, 255, 255, 0.92);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background: radial-gradient(120% 120% at 15% 10%, var(--sff-page-2) 0%, var(--sff-page-1) 60%, #06122b 100%);
+	color: var(--sff-stage-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Branded backdrop (visible on wide screens around the chat window)
+   -------------------------------------------------------------------------- */
+.sff-stage {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 14px;
+	padding: 0 8vw;
+	pointer-events: none;
+}
+
+.sff-stage__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: clamp(28px, 4vw, 52px);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.sff-stage__mark {
+	color: #ffd34e;
+	font-size: 1.1em;
+	line-height: 1;
+}
+
+.sff-stage__tagline {
+	margin: 0;
+	max-width: 22ch;
+	font-size: clamp(15px, 1.4vw, 20px);
+	font-weight: 400;
+	color: rgba(255, 255, 255, 0.66);
+}
+
+/* Hide the textual backdrop on narrow screens so the chat takes over */
+@media (max-width: 860px) {
+	.sff-stage {
+		display: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Loading hint
+   -------------------------------------------------------------------------- */
+.sff-loading {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+	color: rgba(255, 255, 255, 0.7);
+	z-index: 1;
+	transition: opacity 0.4s ease;
+}
+
+.sff-loading.is-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Embedded (centered) webchat layout — turn the floating popup into a single
+   framed window centered in the viewport, instead of a bottom-right bubble.
+   The webchat ships its own high-specificity (emotion) styles, so these need
+   !important to win.
+   -------------------------------------------------------------------------- */
+
+/* The root becomes a full-viewport flex container that centers the window */
+.center-webchat [data-cognigy-webchat-root] {
+	position: fixed !important;
+	inset: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 100% !important;
+	width: 100% !important;
+}
+
+/* The chat window itself: take it out of fixed positioning and let flex center it */
+.center-webchat [data-cognigy-webchat] {
+	position: relative !important;
+	inset: auto !important;
+	top: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	left: auto !important;
+	margin: 0 !important;
+	height: min(860px, 96vh) !important;
+	max-height: 96vh !important;
+	box-shadow: 0 24px 60px rgba(6, 18, 43, 0.45) !important;
+}
+
+/* No floating toggle button in embedded mode */
+.center-webchat [data-cognigy-webchat-toggle] {
+	display: none !important;
+}
+
+/* In embedded mode the chat is always open, so the header minimize button is
+   meaningless — hide it to match the Figma header (close button only). */
+.center-webchat [data-header-minimize-button] {
+	display: none !important;
+}
+
+/* On phones, let the webchat fill the whole viewport edge-to-edge */
+@media (max-width: 575px) {
+	.center-webchat [data-cognigy-webchat] {
+		height: 100% !important;
+		max-height: 100% !important;
+		width: 100% !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+	}
+}

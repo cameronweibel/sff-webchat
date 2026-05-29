@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>SFF · AI Flight Agent</title>
+	<meta name="description" content="Lufthansa SFF AI Flight Agent — Cognigy Webchat v3 MVP" />
+	<link rel="preconnect" href="https://webchat-trial.cognigy.ai" />
+	<link rel="preconnect" href="https://endpoint-trial.cognigy.ai" />
+	<link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body class="center-webchat">
+	<!-- Branded backdrop that frames the embedded Cognigy webchat window -->
+	<div class="sff-stage" aria-hidden="true">
+		<div class="sff-stage__brand">
+			<span class="sff-stage__mark">✶</span>
+			<span class="sff-stage__name">AI Flight Agent</span>
+		</div>
+		<p class="sff-stage__tagline">Search, compare and rebook flights in a single conversation.</p>
+	</div>
+
+	<!-- Loading hint shown until the webchat mounts -->
+	<div id="sff-loading" class="sff-loading">Connecting to the AI Flight Agent…</div>
+
+	<!-- Cognigy Webchat v3 loader -->
+	<script src="https://webchat-trial.cognigy.ai/build/webchat3.js"></script>
+	<!-- Embed + theme logic -->
+	<script src="./assets/js/main.js"></script>
+</body>
+
+</html>
