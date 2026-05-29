@@ -18,7 +18,7 @@
 	// (Also configured as a pluginUrl on the endpoint; loaded here explicitly so
 	// it is registered before initWebchat runs.)
 	var PLUGIN_URLS = [
-		"https://cweibel.com/static/cognigy/lh-flight-itinerary-plugin.bundle.js?v=4",
+		"https://cweibel.com/static/cognigy/lh-flight-itinerary-plugin.bundle.js?v=5",
 	];
 
 	var options = {

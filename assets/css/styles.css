@@ -55,12 +55,6 @@ body {
 	letter-spacing: -0.01em;
 }
 
-.sff-stage__mark {
-	color: #ffd34e;
-	font-size: 1.1em;
-	line-height: 1;
-}
-
 .sff-stage__tagline {
 	margin: 0;
 	max-width: 22ch;
